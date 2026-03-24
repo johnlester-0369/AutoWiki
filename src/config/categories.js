@@ -10,11 +10,13 @@ export const TECH_CATEGORIES = {
     "Programming & Software": [
         "programming", "software", "algorithm", "compiler", "interpreter", "framework",
         "library", "api", "sdk", "open source", "developer", "coding", "debugger",
-        "version control", "git", "devops", "continuous integration"
+        "version control", "git", "devops", "continuous integration",
+        "computer science", "software engineer"
     ],
     "Hardware & Systems": [
         "processor", "gpu", "cpu", "semiconductor", "microchip", "quantum computing",
-        "embedded system", "fpga", "robotics", "autonomous"
+        "embedded system", "fpga", "robotics", "autonomous",
+        "tech", "computer", "electronic", "digital", "information technology"
     ],
     "Web & Cloud": [
         "cloud computing", "kubernetes", "docker", "serverless", "microservices",
