@@ -31,4 +31,20 @@ describe("detectCategory", () => {
     it("detects Web & Cloud keywords", () => {
         expect(detectCategory("Kubernetes cluster autoscaling guide")).toContain("Web & Cloud");
     });
+
+    it("detects Hardware & Systems via 'tech' subword matching 'technical' and 'technician'", () => {
+        // 'tech' catches any word-form (technical, technician, technology) without exhaustive enumeration;
+        // toLowerCase() in detectCategory handles capitalisation before the includes() check
+        expect(detectCategory("Association of Scientific, Technical, and Managerial Staffs")).toContain("Hardware & Systems");
+    });
+
+    it("detects Hardware & Systems for articles mentioning 'computer' roles", () => {
+        // Covers the real-world gap: trade-union/org titles that include 'Computer Staff'
+        // don't name a specific technology but still signal a tech-adjacent domain
+        expect(detectCategory("Association of Professional, Executive, Clerical, and Computer Staff")).toContain("Hardware & Systems");
+    });
+
+    it("detects Programming & Software via 'computer science' keyword", () => {
+        expect(detectCategory("Introduction to Computer Science")).toContain("Programming & Software");
+    });
 });
